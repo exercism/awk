@@ -12,17 +12,3 @@
 {%- endif %}
 }
 {% endfor %}
-@test "strict left to right, ignores typical order of operations" {
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run gawk -f {{ solution }} <<< "What is 2 plus 3 multiplied by 4?"
-    assert_success
-    [[ $output != "14" ]]
-    assert_output "20"
-}
-
-@test "reject problem with no operands" {
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run gawk -f {{ solution }} <<< "What is plus?"
-    assert_failure
-    assert_output "syntax error"
-}

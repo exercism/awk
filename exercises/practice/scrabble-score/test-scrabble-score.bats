@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-06-30T18:00:03+00:00
+# generated on 2026-12-22T06:02:15+00:00
 
 @test 'lowercase letter' {
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -91,7 +91,7 @@ load bats-extra
     assert_output 'ABCDEFGHIJKLMNOPQRSTUVWXYZ,87'
 }
 
-@test 'bonus: blank tile counts as zero' {
+@test 'blank tile counts as zero' {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f scrabble-score.awk <<< 'abcdefghijklmnop rstuvwxyz'
 

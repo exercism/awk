@@ -3,27 +3,12 @@
 @test "{{ case["description"] }}" {
     {% if loop.first %}# {% endif %}[[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f {{ solution }} <<< "{{ case["input"]["dna"] }}"
+    {%- if not case.expect_error %}
     assert_success
     assert_output "{{ case["expected"] }}"
+    {%- else %}
+    assert_failure
+    assert_output "Invalid nucleotide detected."
+    {%- endif %}
 }
 {% endfor %}
-@test "Handles invalid character" {
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run gawk -f {{ solution }} <<< "ACGTXCTTA"
-    assert_failure
-    assert_output "Invalid nucleotide detected."
-}
-
-@test "Handles completely invalid string" {
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run gawk -f {{ solution }} <<< "XXXX"
-    assert_failure
-    assert_output "Invalid nucleotide detected."
-}
-
-@test "Handles partially invalid string" {
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run gawk -f {{ solution }} <<< "ACGTXCTTAA"
-    assert_failure
-    assert_output "Invalid nucleotide detected."
-}

@@ -1,0 +1,22 @@
+[
+  {
+    "description": "new word with empty definition",
+    "property": "evaluate",
+    "input": {
+      "instructions": [": foo ;"]
+    },
+    "expected": {
+      "error": "empty macro definition"
+    }
+  },
+  {
+    "description": "new word definition missing the required semicolon",
+    "property": "evaluate",
+    "input": {
+      "instructions": [": foo 1", "foo"]
+    },
+    "expected": {
+      "error": "macro not terminated with semicolon"
+    }
+  }
+]

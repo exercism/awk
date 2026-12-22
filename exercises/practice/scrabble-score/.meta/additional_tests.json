@@ -1,0 +1,10 @@
+[
+  {
+    "description": "blank tile counts as zero",
+    "property": "score",
+    "input": {
+      "word": "abcdefghijklmnop rstuvwxyz"
+    },
+    "expected": 77
+  }
+]
