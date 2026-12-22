@@ -1,23 +1,23 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-08-14T19:13:00+00:00
+# generated on 2026-12-22T02:11:16+00:00
 
-@test "valid isbn" {
+@test "valid ISBN" {
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "3-598-21508-8"
     assert_success
     assert_output "true"
 }
 
-@test "invalid isbn check digit" {
+@test "invalid ISBN check digit" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "3-598-21508-9"
     assert_success
     assert_output "false"
 }
 
-@test "valid isbn with a check digit of 10" {
+@test "valid ISBN with a check digit of 10" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "3-598-21507-X"
     assert_success
@@ -31,14 +31,14 @@ load bats-extra
     assert_output "false"
 }
 
-@test "invalid check digit in isbn is not treated as zero" {
+@test "invalid check digit in ISBN is not treated as zero" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "4-598-21507-B"
     assert_success
     assert_output "false"
 }
 
-@test "invalid character in isbn is not treated as zero" {
+@test "invalid character in ISBN is not treated as zero" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "3-598-P1581-X"
     assert_success
@@ -66,42 +66,42 @@ load bats-extra
     assert_output "false"
 }
 
-@test "valid isbn without separating dashes" {
+@test "valid ISBN without separating dashes" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "3598215088"
     assert_success
     assert_output "true"
 }
 
-@test "isbn without separating dashes and X as check digit" {
+@test "ISBN without separating dashes and X as check digit" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "359821507X"
     assert_success
     assert_output "true"
 }
 
-@test "isbn without check digit and dashes" {
+@test "ISBN without check digit and dashes" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "359821507"
     assert_success
     assert_output "false"
 }
 
-@test "too long isbn and no dashes" {
+@test "too long ISBN and no dashes" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "3598215078X"
     assert_success
     assert_output "false"
 }
 
-@test "too short isbn" {
+@test "too short ISBN" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "00"
     assert_success
     assert_output "false"
 }
 
-@test "isbn without check digit" {
+@test "ISBN without check digit" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "3-598-21507"
     assert_success
@@ -115,7 +115,7 @@ load bats-extra
     assert_output "false"
 }
 
-@test "empty isbn" {
+@test "empty ISBN" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< ""
     assert_success
@@ -143,10 +143,9 @@ load bats-extra
     assert_output "false"
 }
 
-@test "input is too long but contains a valid isbn" {
+@test "input is too long but contains a valid ISBN" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f isbn-verifier.awk <<< "98245726788"
     assert_success
     assert_output "false"
 }
-

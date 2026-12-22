@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-06-30T21:14:38+00:00
+# generated on 2026-12-22T02:11:16+00:00
 
 @test "should be able to score a game with all zeros" {
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -171,7 +171,7 @@ load bats-extra
     assert_output "26"
 }
 
-@test "the second bonus rolls after a strike in the last frame cannot be a strike if the first one is not a strike" {
+@test "the second bonus roll after a strike in the last frame cannot be a strike if the first one is not a strike" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f bowling.awk <<< "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 6 10"
 
@@ -250,4 +250,3 @@ load bats-extra
     assert_failure
     assert_output "Cannot roll after game is over"
 }
-

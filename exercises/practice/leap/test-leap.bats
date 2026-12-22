@@ -1,9 +1,9 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-08-14T19:13:01+00:00
+# generated on 2026-12-22T02:11:16+00:00
 
-@test 'year not divisible by 4 in common year' {
+@test 'year not divisible by 4 is not a leap year' {
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f leap.awk <<< "2015"
 
@@ -11,7 +11,7 @@ load bats-extra
     assert_output "false"
 }
 
-@test 'year divisible by 2, not divisible by 4 in common year' {
+@test 'year divisible by 2, not divisible by 4 is not a leap year' {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f leap.awk <<< "1970"
 
@@ -19,7 +19,7 @@ load bats-extra
     assert_output "false"
 }
 
-@test 'year divisible by 4, not divisible by 100 in leap year' {
+@test 'year divisible by 4, not divisible by 100 is a leap year' {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f leap.awk <<< "1996"
 
@@ -35,7 +35,7 @@ load bats-extra
     assert_output "true"
 }
 
-@test 'year divisible by 100, not divisible by 400 in common year' {
+@test 'year divisible by 100, not divisible by 400 is not a leap year' {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f leap.awk <<< "2100"
 
@@ -51,7 +51,7 @@ load bats-extra
     assert_output "false"
 }
 
-@test 'year divisible by 400 is leap year' {
+@test 'year divisible by 400 is a leap year' {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f leap.awk <<< "2000"
 
@@ -67,11 +67,10 @@ load bats-extra
     assert_output "true"
 }
 
-@test 'year divisible by 200, not divisible by 400 in common year' {
+@test 'year divisible by 200, not divisible by 400 is not a leap year' {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f leap.awk <<< "1800"
 
     assert_success
     assert_output "false"
 }
-

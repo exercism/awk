@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-08-14T19:13:00+00:00
+# generated on 2026-12-22T02:11:16+00:00
 
 @test "format smallest non-exceptional ordinal numeral 4" {
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -129,7 +129,7 @@ load bats-extra
     assert_output "Nayra, you are the 62nd customer we serve today. Thank you!"
 }
 
-@test "format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12" {
+@test "format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f line-up.awk <<< "Ugo 72"
     assert_success
@@ -143,7 +143,7 @@ load bats-extra
     assert_output "Boris, you are the 91st customer we serve today. Thank you!"
 }
 
-@test "format exceptional ordinal numeral 100" {
+@test "format non-exceptional ordinal numeral 100" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f line-up.awk <<< "John 100"
     assert_success
@@ -177,4 +177,3 @@ load bats-extra
     assert_success
     assert_output "Elias, you are the 972nd customer we serve today. Thank you!"
 }
-
