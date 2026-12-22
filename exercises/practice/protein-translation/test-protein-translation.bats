@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-06-30T15:58:03+00:00
+# generated on 2026-12-22T02:11:16+00:00
 
 @test "Empty RNA sequence results in no proteins" {
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -199,7 +199,7 @@ load bats-extra
     assert_output "Invalid codon"
 }
 
-@test "Unknown amino acids, not part of a codon, can't translate" {
+@test "Unknown nucleotides, not part of a codon, can't translate" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f protein-translation.awk <<< "XYZ"
     assert_failure
