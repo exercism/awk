@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-06-30T18:00:10+00:00
+# generated on 2026-12-22T06:02:15+00:00
 
 @test "just a number" {
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -196,7 +196,6 @@ load bats-extra
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f wordy.awk <<< "What is 2 plus 3 multiplied by 4?"
     assert_success
-    [[ $output != "14" ]]
     assert_output "20"
 }
 

@@ -2,20 +2,19 @@
 {% for case in cases %}
 @test "{{ case["description"] }}" {
     {% if loop.first %}# {% endif %}[[ $BATS_RUN_SKIPPED == "true" ]] || skip
+{%- if not case.expect_error %}
     expected=$(cat <<END
 {{ case["expected"] | join("\n") }}
 END
 )
+{%- endif %}
     run gawk -f {{ solution }} -v start={{ case["input"]["startVerse"] }} -v end={{ case["input"]["endVerse"] }}
+{%- if not case.expect_error %}
     assert_success
     assert_output "$expected"
-}
-{% endfor %}
-{% for start, end in [(0, 12), (1, -1), (14, 12), (1, 13)] %}
-@test "invalid verse {{ loop.index }}" {
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run gawk -f {{ solution }} -v start={{ start }} -v end={{ end }}
+{%- else %}
     assert_failure
     assert_output --partial "invalid"
+{%- endif %}
 }
 {% endfor %}

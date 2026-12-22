@@ -1,0 +1,31 @@
+[
+  {
+    "description": "Handles invalid character",
+    "input": {
+      "dna": "ACGTXCTTA"
+    },
+    "expected": {
+      "error": "Invalid nucleotide detected."
+    }
+  },
+  {
+    "description": "Handles completely invalid string",
+    "property": "toRna",
+    "input": {
+      "dna": "XXXX"
+    },
+    "expected": {
+      "error": "Invalid nucleotide detected."
+    }
+  },
+  {
+    "description": "Handles partially invalid string",
+    "property": "toRna",
+    "input": {
+      "dna": "ACGTXCTTAA"
+    },
+    "expected": {
+      "error": "Invalid nucleotide detected."
+    }
+  }
+]

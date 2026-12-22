@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-06-30T15:57:06+00:00
+# generated on 2026-12-22T06:02:15+00:00
 
 @test "verse two - the malt that lay" {
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -139,29 +139,28 @@ END
     assert_output "$expected"
 }
 
-
-@test "invalid verse 1" {
+@test "start verse 0 is invalid" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f house.awk -v start=0 -v end=12
     assert_failure
     assert_output --partial "invalid"
 }
 
-@test "invalid verse 2" {
+@test "end verse -1 is invalid" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f house.awk -v start=1 -v end=-1
     assert_failure
     assert_output --partial "invalid"
 }
 
-@test "invalid verse 3" {
+@test "start verse 14 is invalid" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f house.awk -v start=14 -v end=12
     assert_failure
     assert_output --partial "invalid"
 }
 
-@test "invalid verse 4" {
+@test "end verse 13 is invalid" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f house.awk -v start=1 -v end=13
     assert_failure

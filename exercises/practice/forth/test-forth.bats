@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-08-13T17:20:33+00:00
+# generated on 2026-12-22T06:02:15+00:00
 
 @test "parsing and numbers: numbers just get pushed onto the stack" {
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -502,7 +502,6 @@ END
     assert_output "1 1 1 1"
 }
 
-
 @test "new word with empty definition" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f forth.awk <<END
@@ -535,4 +534,3 @@ END
     assert_line --index 1 "2"
     rm -f first.txt second.txt
 }
-

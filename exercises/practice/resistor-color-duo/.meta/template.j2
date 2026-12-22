@@ -3,13 +3,12 @@
 @test "{{ case["description"] }}" {
     {% if loop.first %}# {% endif %}[[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run gawk -f {{ solution }} <<< "{{ case["input"]["colors"] | join(" ") }}"
+    {%- if not case.expect_error %}
     assert_success
     assert_output "{{ case["expected"] }}"
-}
-{% endfor %}
-@test "invalid color" {
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run gawk -f {{ solution }} <<< "foo"
+    {%- else %}
     assert_failure
     assert_output --partial "invalid color"
+    {%- endif %}
 }
+{% endfor %}

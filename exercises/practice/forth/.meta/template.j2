@@ -14,26 +14,6 @@ END
 {%- endif %}
 }
 {% endfor %}
-
-@test "new word with empty definition" {
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run gawk -f {{ solution }} <<END
-: foo ;
-END
-    assert_failure
-    assert_output --partial "empty macro definition"
-}
-
-@test "new word definition missing the required semicolon" {
-    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run gawk -f {{ solution }} <<END
-: foo 1
-foo
-END
-    assert_failure
-    assert_output --partial "macro not terminated with semicolon"
-}
-
 # each file gets it's own forth evaluator:
 # a stack and macros, and prints the stack at the end of the file
 @test "each input file has its own evaluator" {

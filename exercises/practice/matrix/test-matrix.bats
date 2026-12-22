@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-06-30T23:03:29+00:00
+# generated on 2026-12-22T06:02:15+00:00
 teardown() {
     rm input.txt
 }
@@ -128,7 +128,6 @@ teardown() {
 
 @test "can extract row from non-square matrix" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-
     printf "%s\n" $'1 2 3\n4 5 6\n7 8 9\n8 7 6' > input.txt
 
     run gawk '
@@ -138,14 +137,12 @@ teardown() {
             print matrix::row(mtx, 3)
         }
     '
-
     assert_success
     assert_output "7 8 9"
 }
 
 @test "can extract column from non-square matrix" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-
     printf "%s\n" $'1 2 3\n4 5 6\n7 8 9\n8 7 6' > input.txt
 
     run gawk '
@@ -155,7 +152,6 @@ teardown() {
             print matrix::column(mtx, 3)
         }
     '
-
     assert_success
     assert_output "3 6 9 6"
 }

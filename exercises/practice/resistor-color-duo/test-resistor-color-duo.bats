@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-06-30T17:59:57+00:00
+# generated on 2026-12-22T06:02:15+00:00
 
 @test "Brown and black" {
     # [[ $BATS_RUN_SKIPPED == "true" ]] || skip
@@ -54,7 +54,7 @@ load bats-extra
 
 @test "invalid color" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
-    run gawk -f resistor-color-duo.awk <<< "foo"
+    run gawk -f resistor-color-duo.awk <<< "black foo"
     assert_failure
     assert_output --partial "invalid color"
 }

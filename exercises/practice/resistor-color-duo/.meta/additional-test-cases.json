@@ -1,0 +1,12 @@
+[
+  {
+    "description": "invalid color",
+    "property": "value",
+    "input": {
+      "colors": ["black", "foo"]
+    },
+    "expected": {
+      "error": "invalid color"
+    }
+  }
+]
