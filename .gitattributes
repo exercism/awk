@@ -67,3 +67,6 @@
 # in Windows via a file share from Linux, the scripts will work.
 *.{cmd,[cC][mM][dD]} text eol=crlf
 *.{bat,[bB][aA][tT]} text eol=crlf
+
+# Generated files
+exercises/*/*/bats-extra.bash linguist-generated
